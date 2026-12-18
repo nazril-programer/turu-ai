@@ -1,165 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TURU AI - AI Video Clipper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TURU AI</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0b0913;--card:#171321;--purple:#9565ff;--muted:#aaa4bb}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
-header{padding:19px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292337}
-.logo{font-size:25px;font-weight:900;color:#b99aff}
-.logo span{color:white}
-.pro{background:#30204f;color:#c9aaff;padding:8px 12px;border-radius:20px;font-size:12px}
-main{max-width:700px;margin:auto;padding:18px}
-.hero{background:linear-gradient(135deg,#40216f,#18142d 65%,#10101c);border:1px solid #6646a0;border-radius:22px;padding:23px;position:relative;overflow:hidden}
-.hero:after{content:"✦";position:absolute;right:25px;top:25px;font-size:65px;color:#c9aaff55}
-.hero small{color:#d1b9ff}
-h1{font-size:30px;line-height:1.2;margin:13px 0}
-p{color:var(--muted);line-height:1.5;font-size:14px}
-.hero button{background:#fff;color:#5429a2}
-button{border:0;padding:14px;border-radius:12px;background:var(--purple);color:white;font-weight:bold;width:100%;cursor:pointer}
-.section{margin-top:27px}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-.heading h2{font-size:19px;margin:0}
-.card{background:var(--card);border:1px solid #30283d;border-radius:17px;padding:17px;margin-bottom:14px}
-.upload{border:1.5px dashed #7956a8;text-align:center;padding:25px 15px;border-radius:15px;background:#211a30}
-.upload .symbol{font-size:40px}
-input,select{width:100%;background:#0f0d18;border:1px solid #40354f;color:white;padding:14px;border-radius:10px;margin:8px 0 15px}
-label{font-size:13px;color:#ddd}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#211b30;border-radius:13px;padding:13px 8px;text-align:center}
-.stat b{font-size:19px;color:#c5a5ff}
-.stat small{display:block;color:#aaa;margin-top:6px;font-size:11px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feature{background:#211b30;border-radius:13px;padding:15px}
-.feature b{font-size:14px}
-.feature div{font-size:25px;margin-bottom:8px}
-.plan{background:linear-gradient(145deg,#39235f,#171321);border:1px solid #7954bc}
-.plan h2{color:#d1b5ff}
-.plan ul{padding-left:20px;color:#ddd;font-size:13px;line-height:2}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#15121f;border-top:1px solid #332b40;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
-nav a{text-decoration:none;color:#aaa;text-align:center;font-size:11px}
-nav span{display:block;font-size:21px;margin-bottom:4px}
-nav a:first-child{color:#c5a0ff}
-footer{text-align:center;color:#706a7c;font-size:11px;padding:20px}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;min-height:100vh
+}
+main{max-width:440px;margin:auto;padding:25px 20px}
+.logo{font-size:25px;font-weight:bold;color:#b69aff;margin:15px 0 35px}
+h1{font-size:34px;margin-bottom:8px}
+p{color:#aaa;line-height:1.5}
+.panel{
+ background:#151526;border:1px solid #292943;
+ border-radius:20px;padding:22px;margin-top:24px
+}
+input{
+ width:100%;padding:15px;margin:8px 0;
+ background:#0d0d1b;border:1px solid #34344f;
+ border-radius:11px;color:white;font-size:15px
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:11px;
+ background:linear-gradient(100deg,#7654ef,#a45cf5);
+ color:white;font-size:15px;font-weight:bold;margin-top:12px
+}
+.secondary{background:#29283e}
+.small{text-align:center;font-size:13px;margin-top:18px}
+.hidden{display:none}
+.stat{
+ display:flex;justify-content:space-between;
+ background:#202039;padding:16px;border-radius:12px;margin-top:12px
+}
 </style>
 </head>
+
 <body>
-
-<header>
-<div class="logo">☾ TURU <span>AI</span></div>
-<div class="pro">✦ FREE MEMBER</div>
-</header>
-
 <main>
+<div class="logo">☾ TURU AI</div>
 
-<section class="hero">
-<small>✦ AI VIDEO CLIP GENERATOR</small>
-<h1>Video panjang,<br>jadi klip menarik.</h1>
-<p>Biarkan AI menemukan momen terbaik dari videomu. Siap untuk Shorts, TikTok dan Reels.</p>
-<button onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">✦ Mulai Buat Klip</button>
-</section>
+<section id="auth">
+<h1>Temani tidur mu<br>bareng TURU AI.</h1>
+<p>Ubah video panjang menjadi klip menarik secara lebih mudah.</p>
 
-<section class="section">
-<div class="heading"><h2>Dashboard kamu</h2>🌙</div>
-<div class="stats">
-<div class="stat"><b>100</b><small>Kuota tersisa</small></div>
-<div class="stat"><b>FREE</b><small>Paket akun</small></div>
-<div class="stat"><b>9:16</b><small>Format video</small></div>
+<div class="panel">
+<h2 id="formTitle">Masuk akun</h2>
+<input id="email" type="email" placeholder="Alamat email">
+<input id="password" type="password" placeholder="Password">
+
+<button id="mainBtn" onclick="submitAuth()">Masuk</button>
+<button class="secondary" onclick="toggleAuth()">Buat akun baru</button>
+<p class="small" id="message"></p>
 </div>
 </section>
 
-<section class="section" id="upload">
-<div class="heading"><h2>🎬 Buat video klip</h2></div>
-<div class="card">
-<div class="upload">
-<div class="symbol">🎞️</div>
-<b>Masukkan video kamu</b>
-<p>Tempel link YouTube atau pilih video milikmu.</p>
-</div>
-<label>Link YouTube</label>
-<input id="youtube" type="url" placeholder="https://youtube.com/watch?v=...">
-<label>Resolusi video</label>
-<select id="resolution">
-<option value="480p">480p - FREE</option>
-<option value="720p" disabled>720p - 🔒 PRO</option>
-<option value="1080p" disabled>1080p - 🔒 PRO</option>
-</select>
-<label>Format video</label>
-<select disabled><option>9:16 - Vertical Shorts</option></select>
-<label>Gaya klip</label>
-<select id="style">
-<option>Otomatis - Cari momen terbaik</option>
-<option>Lucu dan menghibur</option>
-<option>Podcast dan percakapan</option>
-<option>Edukasi dan informasi</option>
-<option>Momen mengejutkan</option>
-</select>
-<button onclick="buatKlip()">✦ Analisis Video</button>
-<p id="message" class="small"></p>
-</div>
-</section>
+<section id="dashboard" class="hidden">
+<h1>Halo! 👋</h1>
+<p>Selamat datang di TURU AI.</p>
 
-<section class="section">
-<div class="heading"><h2>✨ Keunggulan TURU AI</h2></div>
-<div class="features">
-<div class="feature"><div>🧠</div><b>AI Smart Clipping</b><p>Cari momen menarik otomatis.</p></div>
-<div class="feature"><div>🔥</div><b>Viral Score</b><p>Nilai potensi menarik klip.</p></div>
-<div class="feature"><div>💬</div><b>Auto Subtitle</b><p>Subtitle otomatis.</p></div>
-<div class="feature"><div>✍️</div><b>AI Title</b><p>Judul otomatis untuk klip.</p></div>
+<div class="panel">
+<h2>Dashboard kamu</h2>
+<div class="stat"><span>Paket</span><b id="plan">FREE</b></div>
+<div class="stat"><span>Kredit tersedia</span><b id="credits">100</b></div>
 </div>
-</section>
 
-<section class="section">
-<div class="card plan">
-<small>✦ TURU AI MEMBERSHIP</small>
-<h2>👑 TURU AI PRO</h2>
-<p>Bebaskan kreativitasmu tanpa batas kuota.</p>
-<ul>
-<li>Unlimited video selama berlangganan</li>
-<li>Resolusi 480p, 720p, dan 1080p</li>
-<li>AI Smart Clipping</li>
-<li>Auto Subtitle</li>
-<li>Watermark TURU AI</li>
-<li>Format video 9:16</li>
-</ul>
-<button onclick="alert('Pembelian PRO akan tersedia setelah sistem pembayaran terhubung.')">Lihat Paket PRO</button>
+<div class="panel">
+<h2>Buat klip</h2>
+<p>Fitur pemrosesan video sedang dalam tahap pengembangan.</p>
+<button disabled>Segera hadir</button>
 </div>
-</section>
 
-<footer>© 2026 TURU AI · Temani tidur mu bareng TURU AI</footer>
+<button class="secondary" onclick="logout()">Keluar akun</button>
+</section>
 </main>
 
-<nav>
-<a href="#"><span>⌂</span>Home</a>
-<a href="#upload"><span>✂️</span>Buat Klip</a>
-<a href="#"><span>🎬</span>Riwayat</a>
-<a href="#"><span>👤</span>Akun</a>
-</nav>
-
 <script>
-function buatKlip(){
-const link=document.getElementById('youtube').value.trim();
-const msg=document.getElementById('message');
-if(!link){
-msg.textContent='Masukkan link YouTube terlebih dahulu.';
-return;
+const SUPABASE_URL = "https://knmtmyrkvheabkxgpgrq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_peqzVOHHdx9vhd_EhOZpGQ_J3H7zDpU";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let isSignup = false;
+
+function toggleAuth(){
+ isSignup = !isSignup;
+
+ document.getElementById("formTitle").textContent =
+ isSignup ? "Daftar akun" : "Masuk akun";
+
+ document.getElementById("mainBtn").textContent =
+ isSignup ? "Daftar" : "Masuk";
+
+ document.getElementById("message").textContent = "";
 }
-try{
-const url=new URL(link);
-if(!['youtube.com','www.youtube.com','youtu.be','m.youtube.com'].includes(url.hostname)){
-msg.textContent='Masukkan link YouTube yang valid.';
-return;
+
+async function submitAuth(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const msg = document.getElementById("message");
+
+ msg.textContent = "Memproses...";
+
+ if(!email || !password){
+  msg.textContent = "Isi email dan password terlebih dahulu.";
+  return;
+ }
+
+ if(password.length < 6){
+  msg.textContent = "Password minimal 6 karakter.";
+  return;
+ }
+
+ let result;
+
+ if(isSignup){
+  result = await db.auth.signUp({email,password});
+ }else{
+  result = await db.auth.signInWithPassword({email,password});
+ }
+
+ if(result.error){
+  msg.textContent = result.error.message;
+  return;
+ }
+
+ if(isSignup){
+  msg.textContent = "Pendaftaran berhasil. Periksa email untuk konfirmasi akun.";
+ }else{
+  await showDashboard();
+ }
 }
-}catch(e){
-msg.textContent='Link YouTube tidak valid.';
-return;
+
+async function showDashboard(){
+ const {data:{user}} = await db.auth.getUser();
+
+ if(!user)return;
+
+ const {data,error} = await db
+  .from("profiles")
+  .select("credits,plan")
+  .eq("user_id",user.id)
+  .single();
+
+ if(error){
+  document.getElementById("message").textContent =
+  "Profil belum tersedia. Coba masuk kembali.";
+  return;
+ }
+
+ document.getElementById("credits").textContent = data.credits;
+ document.getElementById("plan").textContent = data.plan.toUpperCase();
+
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
 }
-msg.textContent='Tampilan siap. Mesin AI akan dihubungkan pada tahap berikutnya.';
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
 }
+
+db.auth.getSession().then(({data})=>{
+ if(data.session)showDashboard();
+});
 </script>
 </body>
-</html>
+  </html>
